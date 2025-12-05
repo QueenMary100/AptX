@@ -22,7 +22,7 @@ export default function SignupPage() {
           <SignupForm />
           <div className="mt-4 text-center text-sm">
             Already have an account?{' '}
-            <Link href="/" className="underline text-primary hover:text-primary/80">
+            <Link href="/auth/login" className="underline text-primary hover:text-primary/80">
               Log in
             </Link>
           </div>
