@@ -11,6 +11,7 @@ import {
   HeartPulse,
   Menu,
   Users,
+  Smile,
 } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
@@ -43,6 +44,7 @@ const navItems: Record<Role, NavItem[]> = {
   student: [
     { href: '/student', icon: Home, label: 'Dashboard' },
     { href: '/student/lessons', icon: BookOpen, label: 'My Lessons' },
+    { href: '/student/checkin', icon: Smile, label: 'Daily Check-in' },
     { href: '/student/community', icon: Users, label: 'Community' },
   ],
   teacher: [
