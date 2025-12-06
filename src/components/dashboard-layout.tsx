@@ -10,6 +10,7 @@ import {
   GraduationCap,
   HeartPulse,
   Menu,
+  Users,
 } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
@@ -42,16 +43,19 @@ const navItems: Record<Role, NavItem[]> = {
   student: [
     { href: '/student', icon: Home, label: 'Dashboard' },
     { href: '/student/lessons', icon: BookOpen, label: 'My Lessons' },
+    { href: '/student/community', icon: Users, label: 'Community' },
   ],
   teacher: [
     { href: '/teacher', icon: Home, label: 'Dashboard' },
     { href: '/teacher/upload', icon: Upload, label: 'Upload Curriculum' },
     { href: '/teacher/curriculums', icon: BookOpen, label: 'My Curriculums' },
+    { href: '/teacher/community', icon: Users, label: 'Community' },
   ],
   guardian: [
     { href: '/guardian', icon: BarChart3, label: 'Progress' },
     { href: '/guardian/students', icon: GraduationCap, label: 'My Student' },
     { href: '/guardian/wellbeing', icon: HeartPulse, label: 'Well-being' },
+    { href: '/guardian/community', icon: Users, label: 'Community' },
   ],
 };
 
