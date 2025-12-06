@@ -1,4 +1,5 @@
 import type { SVGProps } from 'react';
+import { Facebook, Twitter, Linkedin, Youtube } from 'lucide-react';
 
 export function AptxLogo(props: SVGProps<SVGSVGElement>) {
   return (
@@ -19,3 +20,5 @@ export function AptxLogo(props: SVGProps<SVGSVGElement>) {
     </svg>
   );
 }
+
+export { Facebook, Twitter, Linkedin, Youtube };

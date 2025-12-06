@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { AptxLogo } from '@/components/icons';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Badge } from '@/components/ui/badge';
-import { Sparkles, Volume2, MessageCircle, Heart, Eye, Target, Send, Upload, BookOpen } from 'lucide-react';
+import { Sparkles, Volume2, MessageCircle, Heart, Eye, Target, Send, Upload, BookOpen, Facebook, Twitter, Linkedin, Youtube } from 'lucide-react';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -246,10 +246,15 @@ export default function LandingPage() {
               </p>
             </div>
             <div className="mx-auto w-full max-w-sm space-y-4">
-              <form className="grid gap-4">
-                <Input type="text" placeholder="Your Name" />
-                <Input type="email" placeholder="Your Email" />
-                <Textarea placeholder="Your Message" />
+              <form 
+                action="mailto:qmary1085@gmail.com" 
+                method="post" 
+                encType="text/plain"
+                className="grid gap-4"
+              >
+                <Input type="text" name="name" placeholder="Your Name" required />
+                <Input type="email" name="email" placeholder="Your Email" required />
+                <Textarea placeholder="Your Message" name="message" required />
                 <Button type="submit">
                   <Send className="mr-2 h-4 w-4" /> Send Message
                 </Button>
@@ -260,16 +265,62 @@ export default function LandingPage() {
       </main>
 
       {/* Footer */}
-      <footer className="flex flex-col gap-2 sm:flex-row py-6 w-full shrink-0 items-center px-4 md:px-6 border-t">
-        <p className="text-xs text-muted-foreground">&copy; {new Date().getFullYear()} AptX. All rights reserved.</p>
-        <nav className="sm:ml-auto flex gap-4 sm:gap-6">
-          <Link href="#" className="text-xs hover:underline underline-offset-4" prefetch={false}>
-            Terms of Service
-          </Link>
-          <Link href="#" className="text-xs hover:underline underline-offset-4" prefetch={false}>
-            Privacy
-          </Link>
-        </nav>
+      <footer className="bg-card text-card-foreground border-t">
+        <div className="container py-12 px-4 md:px-6">
+            <div className="grid gap-8 md:grid-cols-12">
+                <div className="md:col-span-4 flex flex-col gap-4">
+                    <Link href="#" className="flex items-center gap-2" prefetch={false}>
+                        <AptxLogo className="h-8 w-8 text-primary" />
+                        <span className="text-2xl font-bold">AptX</span>
+                    </Link>
+                    <p className="text-muted-foreground max-w-xs">
+                        Transforming education with AI-powered accessible learning for students with Down syndrome. Built on Google Cloud.
+                    </p>
+                    <div className="flex gap-2">
+                        <Button variant="ghost" size="icon" asChild><Link href="#"><Facebook className="h-5 w-5"/></Link></Button>
+                        <Button variant="ghost" size="icon" asChild><Link href="#"><Twitter className="h-5 w-5"/></Link></Button>
+                        <Button variant="ghost" size="icon" asChild><Link href="#"><Linkedin className="h-5 w-5"/></Link></Button>
+                        <Button variant="ghost" size="icon" asChild><Link href="#"><Youtube className="h-5 w-5"/></Link></Button>
+                    </div>
+                </div>
+
+                <div className="md:col-span-2">
+                    <h4 className="font-semibold mb-4">Platform</h4>
+                    <ul className="space-y-2">
+                        <li><Link href="#" className="text-muted-foreground hover:text-primary" prefetch={false}>Home</Link></li>
+                        <li><Link href="/auth/login" className="text-muted-foreground hover:text-primary" prefetch={false}>Login</Link></li>
+                        <li><Link href="/auth/signup" className="text-muted-foreground hover:text-primary" prefetch={false}>Signup</Link></li>
+                        <li><Link href="/student" className="text-muted-foreground hover:text-primary" prefetch={false}>Student Lessons</Link></li>
+                        <li><Link href="/guardian" className="text-muted-foreground hover:text-primary" prefetch={false}>Progress Tracking</Link></li>
+                    </ul>
+                </div>
+
+                <div className="md:col-span-2">
+                    <h4 className="font-semibold mb-4">Dashboards</h4>
+                    <ul className="space-y-2">
+                        <li><Link href="/teacher" className="text-muted-foreground hover:text-primary" prefetch={false}>Teacher Dashboard</Link></li>
+                        <li><Link href="/teacher/upload" className="text-muted-foreground hover:text-primary" prefetch={false}>Upload Curriculum</Link></li>
+                        <li><Link href="/teacher/curriculum/1" className="text-muted-foreground hover:text-primary" prefetch={false}>Curriculum Review</Link></li>
+                        <li><Link href="/guardian" className="text-muted-foreground hover:text-primary" prefetch={false}>Guardian Dashboard</Link></li>
+                        <li><Link href="/student/exam/1" className="text-muted-foreground hover:text-primary" prefetch={false}>Student Exam</Link></li>
+                    </ul>
+                </div>
+
+                <div className="md:col-span-2">
+                    <h4 className="font-semibold mb-4">Support</h4>
+                    <ul className="space-y-2">
+                        <li><Link href="#" className="text-muted-foreground hover:text-primary" prefetch={false}>Help Center</Link></li>
+                        <li><Link href="#" className="text-muted-foreground hover:text-primary" prefetch={false}>Documentation</Link></li>
+                        <li><Link href="#contact" className="text-muted-foreground hover:text-primary" prefetch={false}>Contact Us</Link></li>
+                        <li><Link href="#" className="text-muted-foreground hover:text-primary" prefetch={false}>Privacy Policy</Link></li>
+                        <li><Link href="#" className="text-muted-foreground hover:text-primary" prefetch={false}>Terms of Service</Link></li>
+                    </ul>
+                </div>
+            </div>
+            <div className="mt-8 border-t pt-6 text-center text-xs text-muted-foreground">
+                &copy; {new Date().getFullYear()} AptX. All rights reserved.
+            </div>
+        </div>
       </footer>
 
       {/* Chatbot */}
