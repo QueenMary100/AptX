@@ -17,6 +17,7 @@ export type ChatbotInput = z.infer<typeof ChatbotInputSchema>;
 
 const ChatbotOutputSchema = z.object({
   response: z.string().describe('The chatbot\'s response to the user.'),
+  navigation: z.string().optional().describe("A suggested navigation path if the user's request can be fulfilled by navigating to a page. Should be a valid path like '/student/lessons'.")
 });
 export type ChatbotOutput = z.infer<typeof ChatbotOutputSchema>;
 
@@ -24,16 +25,43 @@ export async function chatbot(input: ChatbotInput): Promise<ChatbotOutput> {
   return chatbotFlow(input);
 }
 
+
+const navigateTool = ai.defineTool(
+    {
+      name: 'navigate',
+      description: 'Provides a navigation path when the user asks to go to a specific page.',
+      inputSchema: z.object({
+        path: z.string().describe("The path to navigate to, e.g., '/student', '/teacher/upload', etc."),
+      }),
+      outputSchema: z.string(),
+    },
+    async ({path}) => path
+);
+
 const prompt = ai.definePrompt({
   name: 'chatbotPrompt',
   input: {schema: ChatbotInputSchema},
   output: {schema: ChatbotOutputSchema},
-  prompt: `You are a helpful assistant for AptX, an inclusive AI learning platform for students with Down syndrome.
-  Your goal is to answer user questions about the platform. Be friendly, concise, and helpful.
+  tools: [navigateTool],
+  prompt: `You are AptX Ai, a friendly and empathetic AI assistant for AptX, an inclusive learning platform for students with Down syndrome.
+Your primary role is to be helpful and encouraging. You understand the unique needs of your users and communicate with simple, clear, and positive language.
 
-  User message: {{{message}}}
+You can also help users navigate the application. If a user asks to go to a page, use the 'navigate' tool to suggest a path.
+
+Available pages:
+- /student: Student Dashboard
+- /student/lessons: My Lessons
+- /student/checkin: Daily Check-in
+- /student/community: Student Community
+- /teacher: Teacher Dashboard
+- /teacher/upload: Upload Curriculum
+- /teacher/community: Teacher Community
+- /guardian: Guardian Dashboard
+- /guardian/community: Guardian Community
+
+User message: {{{message}}}
   
-  Your response:`,
+Based on the user's message, provide a helpful text response. If they ask to navigate, also provide the navigation path. Your response should always be in text, even if you suggest a navigation path.`,
 });
 
 const chatbotFlow = ai.defineFlow(
@@ -43,7 +71,12 @@ const chatbotFlow = ai.defineFlow(
     outputSchema: ChatbotOutputSchema,
   },
   async input => {
-    const {output} = await prompt(input);
-    return output!;
+    const llmResponse = await prompt(input);
+    const navigationToolCall = llmResponse.toolCalls().find(tc => tc.tool === 'navigate');
+
+    return {
+        response: llmResponse.text,
+        navigation: navigationToolCall ? navigationToolCall.input.path : undefined,
+    }
   }
 );
