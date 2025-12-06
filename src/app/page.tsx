@@ -4,55 +4,52 @@ import { Button } from '@/components/ui/button';
 import { AptxLogo } from '@/components/icons';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Badge } from '@/components/ui/badge';
-import { Sparkles, Volume2, MessageCircle } from 'lucide-react';
+import { Sparkles, Volume2, MessageCircle, Heart, Eye, Target, Send, Upload, BookOpen } from 'lucide-react';
+import { ThemeToggle } from '@/components/theme-toggle';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 export default function LandingPage() {
   const heroImage = PlaceHolderImages.find(p => p.id === 'login-hero');
+  const teacherAvatar = PlaceHolderImages.find(p => p.id === 'teacher-avatar-1');
+  const guardianAvatar = PlaceHolderImages.find(p => p.id === 'guardian-avatar-1');
 
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground">
-      <header className="px-4 lg:px-6 h-14 flex items-center border-b">
+      <header className="px-4 lg:px-6 h-14 flex items-center border-b sticky top-0 z-50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <Link href="#" className="flex items-center justify-center" prefetch={false}>
           <AptxLogo className="h-6 w-6 text-primary" />
           <span className="ml-2 text-xl font-bold">AptX</span>
         </Link>
-        <nav className="ml-auto hidden lg:flex gap-4 sm:gap-6">
-          <Link
-            href="/auth/login"
-            className="text-sm font-medium hover:underline underline-offset-4"
-            prefetch={false}
-          >
-            Login
+        <nav className="ml-auto hidden lg:flex gap-4 sm:gap-6 items-center">
+          <Link href="#about" className="text-sm font-medium hover:underline underline-offset-4" prefetch={false}>
+            About Us
           </Link>
-          <Link
-            href="/auth/signup"
-            className="text-sm font-medium hover:underline underline-offset-4"
-            prefetch={false}
-          >
-            Signup
+          <Link href="#how-it-works" className="text-sm font-medium hover:underline underline-offset-4" prefetch={false}>
+            How It Works
           </Link>
-          <Link
-            href="/guardian"
-            className="text-sm font-medium hover:underline underline-offset-4"
-            prefetch={false}
-          >
-            Progress Tracking
+          <Link href="#feedback" className="text-sm font-medium hover:underline underline-offset-4" prefetch={false}>
+            Feedback
           </Link>
-          <Link
-            href="/student"
-            className="text-sm font-medium hover:underline underline-offset-4"
-            prefetch={false}
-          >
-            Student Lessons
+          <Link href="#contact" className="text-sm font-medium hover:underline underline-offset-4" prefetch={false}>
+            Contact
           </Link>
+          <ThemeToggle />
+           <Button asChild size="sm">
+              <Link href="/auth/login">Login</Link>
+           </Button>
         </nav>
-        <div className="ml-auto lg:ml-4">
-            <Button asChild>
-                <Link href="/auth/signup">Start Learning Now</Link>
-            </Button>
+        <div className="ml-4 lg:hidden flex items-center gap-2">
+            <ThemeToggle />
+             <Button asChild size="sm">
+              <Link href="/auth/login">Login</Link>
+           </Button>
         </div>
       </header>
       <main className="flex-1">
+        {/* Hero Section */}
         <section className="w-full py-12 md:py-24 lg:py-32 xl:py-48 relative">
            <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-background to-green-100/30 dark:to-green-900/20 -z-10"></div>
           <div className="container px-4 md:px-6">
@@ -62,28 +59,36 @@ export default function LandingPage() {
                     <Sparkles className="w-4 h-4 mr-2 text-accent" />
                     AI-Powered Accessible Learning
                 </Badge>
-                <div className="space-y-2">
-                  <h1 className="text-3xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none font-headline">
+                <div className="space-y-4">
+                  <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none font-headline">
                     Transform Curriculum Into <span className='text-primary'>Inclusive Learning</span> Experiences
                   </h1>
                   <p className="max-w-[600px] text-muted-foreground md:text-xl">
                     AptX uses AI to simplify teacher curriculum into visual, audio-rich, and adaptive lessons designed
                     specifically for students with Down syndrome and other learning differences.
                   </p>
+                  <div className="flex flex-col gap-2 min-[400px]:flex-row">
+                    <Button asChild size="lg">
+                        <Link href="/auth/signup">Start Learning Now</Link>
+                    </Button>
+                    <Button asChild variant="outline" size="lg">
+                        <Link href="#how-it-works">How it Works</Link>
+                    </Button>
+                  </div>
                 </div>
               </div>
-              <div className="relative">
+              <div className="relative group">
                 {heroImage && (
                     <Image
                         src={heroImage.imageUrl}
                         alt={heroImage.description}
                         width={600}
-                        height={400}
+                        height={600}
                         data-ai-hint={heroImage.imageHint}
-                        className="mx-auto aspect-video overflow-hidden rounded-xl object-cover sm:w-full lg:order-last lg:aspect-square"
+                        className="mx-auto aspect-square overflow-hidden rounded-full object-cover sm:w-full"
                     />
                 )}
-                 <div className="absolute top-8 right-8 bg-accent/90 backdrop-blur-sm text-accent-foreground p-4 rounded-lg shadow-lg flex items-center gap-3">
+                 <div className="absolute top-8 right-8 bg-accent/90 backdrop-blur-sm text-accent-foreground p-4 rounded-lg shadow-lg flex items-center gap-3 transition-transform group-hover:scale-105">
                     <div className="bg-accent p-2 rounded-full">
                         <Volume2 className="w-6 h-6 text-accent-foreground" />
                     </div>
@@ -96,8 +101,179 @@ export default function LandingPage() {
             </div>
           </div>
         </section>
+
+        {/* About Us Section */}
+        <section id="about" className="w-full py-12 md:py-24 lg:py-32 bg-muted/40">
+          <div className="container px-4 md:px-6">
+            <div className="flex flex-col items-center justify-center space-y-4 text-center">
+              <div className="space-y-2">
+                <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">About AptX</h2>
+                <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
+                  We believe every child deserves an education that adapts to them. AptX was born from a passion to leverage technology to create truly inclusive learning environments for children with learning differences.
+                </p>
+              </div>
+            </div>
+            <div className="mx-auto grid max-w-5xl items-center gap-6 py-12 lg:grid-cols-3 lg:gap-12">
+              <div className="flex flex-col items-center text-center p-4">
+                <Heart className="h-12 w-12 text-primary" />
+                <h3 className="mt-4 text-xl font-bold">Our Mission</h3>
+                <p className="mt-2 text-muted-foreground">
+                  To empower students with accessible, engaging, and personalized learning experiences.
+                </p>
+              </div>
+              <div className="flex flex-col items-center text-center p-4">
+                <Eye className="h-12 w-12 text-primary" />
+                <h3 className="mt-4 text-xl font-bold">Our Vision</h3>
+                <p className="mt-2 text-muted-foreground">
+                  A world where technology bridges educational gaps, making learning a joy for every child.
+                </p>
+              </div>
+              <div className="flex flex-col items-center text-center p-4">
+                <Target className="h-12 w-12 text-primary" />
+                <h3 className="mt-4 text-xl font-bold">Our Approach</h3>
+                <p className="mt-2 text-muted-foreground">
+                  Combining AI with educational expertise to create adaptive, multi-sensory learning tools.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* How We Operate Section */}
+        <section id="how-it-works" className="w-full py-12 md:py-24 lg:py-32">
+          <div className="container px-4 md:px-6">
+            <div className="flex flex-col items-center justify-center space-y-4 text-center mb-12">
+              <div className="space-y-2">
+                <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">How It Works</h2>
+                <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed">
+                  A simple three-step process for teachers to create and assign accessible lessons.
+                </p>
+              </div>
+            </div>
+            <div className="grid gap-8 md:grid-cols-3">
+              <Card>
+                <CardHeader className="text-center">
+                  <div className="mx-auto bg-primary/10 text-primary p-4 rounded-full w-fit">
+                    <Upload className="w-8 h-8" />
+                  </div>
+                  <CardTitle className="mt-4">1. Upload Curriculum</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-center text-muted-foreground">Teachers upload their existing curriculum documents (PDF, Docx, etc.).</p>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardHeader className="text-center">
+                  <div className="mx-auto bg-primary/10 text-primary p-4 rounded-full w-fit">
+                    <Sparkles className="w-8 h-8" />
+                  </div>
+                  <CardTitle className="mt-4">2. AI Simplification</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-center text-muted-foreground">Our AI analyzes, simplifies, and enhances the content with visuals and audio.</p>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardHeader className="text-center">
+                  <div className="mx-auto bg-primary/10 text-primary p-4 rounded-full w-fit">
+                    <BookOpen className="w-8 h-8" />
+                  </div>
+                  <CardTitle className="mt-4">3. Student Learns</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-center text-muted-foreground">Students engage with the adaptive, multi-sensory lessons.</p>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </section>
+
+        {/* Feedback Section */}
+        <section id="feedback" className="w-full py-12 md:py-24 lg:py-32 bg-muted/40">
+          <div className="container px-4 md:px-6">
+            <div className="flex flex-col items-center justify-center space-y-4 text-center mb-12">
+              <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Loved by Teachers & Guardians</h2>
+              <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed">
+                Hear what educators and parents are saying about AptX.
+              </p>
+            </div>
+            <div className="grid gap-8 md:grid-cols-2">
+              <Card>
+                <CardContent className="p-6">
+                  <blockquote className="text-lg italic text-muted-foreground">
+                    "AptX has been a game-changer in my classroom. I can finally provide differentiated instruction without spending hours adapting materials myself. The students are more engaged than ever!"
+                  </blockquote>
+                  <div className="flex items-center gap-4 mt-4">
+                    {teacherAvatar && <Avatar>
+                      <AvatarImage src={teacherAvatar.imageUrl} alt="Teacher Avatar" />
+                      <AvatarFallback>T</AvatarFallback>
+                    </Avatar>}
+                    <div>
+                      <p className="font-semibold">Mr. David Chen</p>
+                      <p className="text-sm text-muted-foreground">3rd Grade Teacher</p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardContent className="p-6">
+                  <blockquote className="text-lg italic text-muted-foreground">
+                    "Watching my son learn with so much confidence has been incredible. The visual and audio supports are exactly what he needs. Thank you, AptX, for seeing his potential."
+                  </blockquote>
+                  <div className="flex items-center gap-4 mt-4">
+                    {guardianAvatar && <Avatar>
+                      <AvatarImage src={guardianAvatar.imageUrl} alt="Guardian Avatar" />
+                      <AvatarFallback>G</AvatarFallback>
+                    </Avatar>}
+                    <div>
+                      <p className="font-semibold">Sarah Thompson</p>
+                      <p className="text-sm text-muted-foreground">Parent</p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </section>
+
+        {/* Contact Us Section */}
+        <section id="contact" className="w-full py-12 md:py-24 lg:py-32">
+          <div className="container grid items-center justify-center gap-4 px-4 text-center md:px-6">
+            <div className="space-y-3">
+              <h2 className="text-3xl font-bold tracking-tighter md:text-4xl/tight font-headline">Get in Touch</h2>
+              <p className="mx-auto max-w-[600px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
+                Have questions or want to learn more? Send us a message.
+              </p>
+            </div>
+            <div className="mx-auto w-full max-w-sm space-y-4">
+              <form className="grid gap-4">
+                <Input type="text" placeholder="Your Name" />
+                <Input type="email" placeholder="Your Email" />
+                <Textarea placeholder="Your Message" />
+                <Button type="submit">
+                  <Send className="mr-2 h-4 w-4" /> Send Message
+                </Button>
+              </form>
+            </div>
+          </div>
+        </section>
       </main>
-       <Button
+
+      {/* Footer */}
+      <footer className="flex flex-col gap-2 sm:flex-row py-6 w-full shrink-0 items-center px-4 md:px-6 border-t">
+        <p className="text-xs text-muted-foreground">&copy; {new Date().getFullYear()} AptX. All rights reserved.</p>
+        <nav className="sm:ml-auto flex gap-4 sm:gap-6">
+          <Link href="#" className="text-xs hover:underline underline-offset-4" prefetch={false}>
+            Terms of Service
+          </Link>
+          <Link href="#" className="text-xs hover:underline underline-offset-4" prefetch={false}>
+            Privacy
+          </Link>
+        </nav>
+      </footer>
+
+      {/* Chatbot */}
+      <Button
         variant="default"
         size="icon"
         className="fixed bottom-8 right-8 rounded-full h-16 w-16 shadow-lg"
