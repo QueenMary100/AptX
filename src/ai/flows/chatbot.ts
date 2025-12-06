@@ -61,7 +61,7 @@ Available pages:
 
 User message: {{{message}}}
   
-Based on the user's message, provide a helpful text response. If they ask to navigate, also provide the navigation path. Your response should always be in text, even if you suggest a navigation path.`,
+Based on the user's message, provide a helpful text response. If they ask to navigate, also provide the navigation path. Your response should always be in text, even if you suggest a navigation path. If the user's message is a simple greeting or a general question, provide a friendly and helpful response.`,
 });
 
 const chatbotFlow = ai.defineFlow(
@@ -74,8 +74,17 @@ const chatbotFlow = ai.defineFlow(
     const llmResponse = await prompt(input);
     const navigationToolCall = llmResponse.toolCalls().find(tc => tc.tool === 'navigate');
 
+    let responseText = llmResponse.text;
+    if (!responseText) {
+        if (navigationToolCall) {
+            responseText = `Sure, I can take you to the ${navigationToolCall.input.path.split('/').pop()} page.`;
+        } else {
+            responseText = "I'm not sure how to help with that. Can you try asking in a different way?";
+        }
+    }
+
     return {
-        response: llmResponse.text,
+        response: responseText,
         navigation: navigationToolCall ? navigationToolCall.input.path : undefined,
     }
   }
