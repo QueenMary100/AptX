@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
-import { Bot, Loader2, Send, X, Volume2, Waveform } from 'lucide-react';
+import { Bot, Loader2, Send, X, Volume2, Waves } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -160,7 +160,7 @@ export function Chatbot() {
                     <p className="text-sm">{message.text}</p>
                      {!message.isUser && message.audioDataUri && (
                         <Button variant="ghost" size="icon" className="h-6 w-6 shrink-0" onClick={() => handlePlayAudio(message.audioDataUri!, index)}>
-                           {message.isPlaying ? <Waveform className="h-4 w-4 animate-pulse" /> : <Volume2 className="h-4 w-4" />}
+                           {message.isPlaying ? <Waves className="h-4 w-4 animate-pulse" /> : <Volume2 className="h-4 w-4" />}
                         </Button>
                     )}
                   </div>
