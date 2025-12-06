@@ -4,12 +4,13 @@ import { Button } from '@/components/ui/button';
 import { AptxLogo } from '@/components/icons';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Badge } from '@/components/ui/badge';
-import { Sparkles, Volume2, MessageCircle, Heart, Eye, Target, Send, Upload, BookOpen, Facebook, Twitter, Linkedin, Youtube } from 'lucide-react';
+import { Sparkles, Volume2, Heart, Eye, Target, Send, Upload, BookOpen, Facebook, Twitter, Linkedin, Youtube } from 'lucide-react';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Chatbot } from '@/components/chatbot';
 
 export default function LandingPage() {
   const heroImage = PlaceHolderImages.find(p => p.id === 'login-hero');
@@ -324,14 +325,7 @@ export default function LandingPage() {
       </footer>
 
       {/* Chatbot */}
-      <Button
-        variant="default"
-        size="icon"
-        className="fixed bottom-8 right-8 rounded-full h-16 w-16 shadow-lg"
-      >
-        <MessageCircle className="h-8 w-8" />
-        <span className="sr-only">Chat with AI Assistant</span>
-      </Button>
+      <Chatbot />
     </div>
   );
 }
