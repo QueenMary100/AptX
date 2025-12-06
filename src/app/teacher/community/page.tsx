@@ -9,72 +9,77 @@ import {
 } from '@/components/ui/card';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Button } from '@/components/ui/button';
-import { MessageSquare } from 'lucide-react';
+import { MessageSquare, Rss } from 'lucide-react';
 
-const communityMembers = [
+const teacherCommunityContent = [
   {
-    name: 'Dr. Sarah Davis',
-    title: 'Developmental-Behavioral Pediatrician',
-    description: 'Dr. Davis specializes in supporting the health and development of children with Down syndrome, offering expert medical guidance.',
+    name: 'Resource Exchange Forum',
+    type: 'Forum',
+    description: 'A space to share and discover effective teaching materials, lesson plans, and digital tools tailored for students with Down syndrome.',
+    avatarId: 'curriculum-review-1', 
+    action: 'Enter Forum',
+  },
+  {
+    name: 'Monthly Strategy Roundtable',
+    type: 'Event',
+    description: 'Join our live monthly webinar where expert educators discuss new teaching strategies and AI-driven tools. Hosted by Dr. Davis.',
     avatarId: 'community-avatar-1',
+    action: 'Register Now',
   },
   {
-    name: 'David Chen',
-    title: 'Special Education Advocate',
-    description: 'With over 15 years of experience, David helps families navigate the education system and secure the best resources for their children.',
+    name: 'Special Education Advocates Group',
+    type: 'Group',
+    description: 'Connect with advocates like David Chen to learn about navigating the educational system and ensuring student rights are met.',
     avatarId: 'community-avatar-2',
+    action: 'Join Group',
   },
   {
-    name: 'Maria Garcia',
-    title: 'Speech-Language Pathologist',
-    description: 'Maria focuses on creating effective communication strategies and exercises to help children with Down syndrome express themselves.',
+    name: 'Communication Techniques Q&A',
+    type: 'Q&A Session',
+    description: 'An open session with Speech-Language Pathologist Maria Garcia to ask questions about enhancing student communication.',
     avatarId: 'community-avatar-3',
-  },
-  {
-    name: 'Leo Smith',
-    title: 'Adult Peer Mentor',
-    description: 'As a successful graphic designer with Down syndrome, Leo shares his journey and inspires students to pursue their passions.',
-    avatarId: 'community-avatar-4',
+    action: 'Join Session',
   },
 ];
 
-export default function CommunityPage() {
+export default function TeacherCommunityPage() {
   return (
     <>
       <h1 className="text-lg font-semibold md:text-2xl font-headline">
-        Community Connection
+        Educator Community Hub
       </h1>
       <p className="text-muted-foreground mb-6">
-        Connect with peers and mentors who understand. You're not alone.
+        Collaborate with peers, share resources, and grow professionally.
       </p>
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-        {communityMembers.map((member) => {
-          const avatar = PlaceHolderImages.find((p) => p.id === member.avatarId);
+        {teacherCommunityContent.map((item) => {
+          const avatar = PlaceHolderImages.find((p) => p.id === item.avatarId);
           return (
-            <Card key={member.name} className="flex flex-col">
-              <CardHeader className="items-center text-center">
+            <Card key={item.name} className="flex flex-col">
+              <CardHeader>
                 {avatar && (
-                  <Image
-                    src={avatar.imageUrl}
-                    alt={`Portrait of ${member.name}`}
-                    width={120}
-                    height={120}
-                    data-ai-hint={avatar.imageHint}
-                    className="rounded-full w-32 h-32 object-cover border-4 border-primary/20 mb-4"
-                  />
+                  <div className="w-full h-40 relative mb-4">
+                    <Image
+                      src={avatar.imageUrl}
+                      alt={`Image for ${item.name}`}
+                      fill
+                      data-ai-hint={avatar.imageHint}
+                      className="object-cover rounded-t-lg"
+                    />
+                  </div>
                 )}
-                <CardTitle>{member.name}</CardTitle>
-                <CardDescription className="text-primary font-semibold">{member.title}</CardDescription>
+                <CardTitle>{item.name}</CardTitle>
+                <CardDescription className="text-primary font-semibold">{item.type}</CardDescription>
               </CardHeader>
               <CardContent className="flex-1">
-                <p className="text-sm text-muted-foreground text-center">
-                  {member.description}
+                <p className="text-sm text-muted-foreground">
+                  {item.description}
                 </p>
               </CardContent>
               <CardFooter>
                 <Button className="w-full">
-                  <MessageSquare className="mr-2 h-4 w-4" />
-                  Connect
+                  <Rss className="mr-2 h-4 w-4" />
+                  {item.action}
                 </Button>
               </CardFooter>
             </Card>

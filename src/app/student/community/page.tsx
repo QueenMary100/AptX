@@ -9,72 +9,72 @@ import {
 } from '@/components/ui/card';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Button } from '@/components/ui/button';
-import { MessageSquare } from 'lucide-react';
+import { MessageSquare, Users } from 'lucide-react';
 
-const communityMembers = [
-  {
-    name: 'Dr. Sarah Davis',
-    title: 'Developmental-Behavioral Pediatrician',
-    description: 'Dr. Davis specializes in supporting the health and development of children with Down syndrome, offering expert medical guidance.',
-    avatarId: 'community-avatar-1',
-  },
-  {
-    name: 'David Chen',
-    title: 'Special Education Advocate',
-    description: 'With over 15 years of experience, David helps families navigate the education system and secure the best resources for their children.',
-    avatarId: 'community-avatar-2',
-  },
-  {
-    name: 'Maria Garcia',
-    title: 'Speech-Language Pathologist',
-    description: 'Maria focuses on creating effective communication strategies and exercises to help children with Down syndrome express themselves.',
-    avatarId: 'community-avatar-3',
-  },
+const studentCommunityContent = [
   {
     name: 'Leo Smith',
-    title: 'Adult Peer Mentor',
-    description: 'As a successful graphic designer with Down syndrome, Leo shares his journey and inspires students to pursue their passions.',
+    title: 'Your Peer Mentor!',
+    description: 'Hey! I’m Leo. I love drawing and video games. I can’t wait to share my experiences and have fun together!',
     avatarId: 'community-avatar-4',
+  },
+  {
+    name: 'Art Club',
+    title: 'Weekly on Thursdays',
+    description: 'Join us to draw, paint, and create amazing art! No experience needed, just bring your imagination.',
+    avatarId: 'lesson-animals-1',
+  },
+  {
+    name: 'Game Zone',
+    title: 'Tuesdays & Fridays',
+    description: 'Let\'s play some fun and friendly games together online. Team up and make new friends!',
+    avatarId: 'lesson-planets-3',
+  },
+  {
+    name: 'Story Time',
+    title: 'Mondays at 4 PM',
+    description: 'Listen to exciting stories and share your own favorite tales with the group. A new adventure every week!',
+    avatarId: 'lesson-planets-2',
   },
 ];
 
-export default function CommunityPage() {
+export default function StudentCommunityPage() {
   return (
     <>
       <h1 className="text-lg font-semibold md:text-2xl font-headline">
-        Community Connection
+        My Community
       </h1>
       <p className="text-muted-foreground mb-6">
-        Connect with peers and mentors who understand. You're not alone.
+        Connect with friends, join clubs, and meet your mentor!
       </p>
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-        {communityMembers.map((member) => {
-          const avatar = PlaceHolderImages.find((p) => p.id === member.avatarId);
+        {studentCommunityContent.map((item) => {
+          const avatar = PlaceHolderImages.find((p) => p.id === item.avatarId);
           return (
-            <Card key={member.name} className="flex flex-col">
+            <Card key={item.name} className="flex flex-col">
               <CardHeader className="items-center text-center">
                 {avatar && (
                   <Image
                     src={avatar.imageUrl}
-                    alt={`Portrait of ${member.name}`}
+                    alt={`Avatar for ${item.name}`}
                     width={120}
                     height={120}
                     data-ai-hint={avatar.imageHint}
                     className="rounded-full w-32 h-32 object-cover border-4 border-primary/20 mb-4"
                   />
                 )}
-                <CardTitle>{member.name}</CardTitle>
-                <CardDescription className="text-primary font-semibold">{member.title}</CardDescription>
+                <CardTitle>{item.name}</CardTitle>
+                <CardDescription className="text-primary font-semibold">{item.title}</CardDescription>
               </CardHeader>
               <CardContent className="flex-1">
                 <p className="text-sm text-muted-foreground text-center">
-                  {member.description}
+                  {item.description}
                 </p>
               </CardContent>
               <CardFooter>
                 <Button className="w-full">
-                  <MessageSquare className="mr-2 h-4 w-4" />
-                  Connect
+                  {item.title.includes('Mentor') ? <MessageSquare className="mr-2 h-4 w-4" /> : <Users className="mr-2 h-4 w-4" />}
+                  {item.title.includes('Mentor') ? 'Chat with Leo' : 'Join Club'}
                 </Button>
               </CardFooter>
             </Card>

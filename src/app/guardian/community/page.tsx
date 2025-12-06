@@ -11,7 +11,7 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Button } from '@/components/ui/button';
 import { MessageSquare } from 'lucide-react';
 
-const communityMembers = [
+const guardianCommunityMembers = [
   {
     name: 'Dr. Sarah Davis',
     title: 'Developmental-Behavioral Pediatrician',
@@ -31,24 +31,24 @@ const communityMembers = [
     avatarId: 'community-avatar-3',
   },
   {
-    name: 'Leo Smith',
-    title: 'Adult Peer Mentor',
-    description: 'As a successful graphic designer with Down syndrome, Leo shares his journey and inspires students to pursue their passions.',
-    avatarId: 'community-avatar-4',
+    name: 'Parent Support Network',
+    title: 'Connect with Other Parents',
+    description: 'A private group for parents to share experiences, ask questions, and support each other on their journey.',
+    avatarId: 'login-hero',
   },
 ];
 
-export default function CommunityPage() {
+export default function GuardianCommunityPage() {
   return (
     <>
       <h1 className="text-lg font-semibold md:text-2xl font-headline">
-        Community Connection
+        Guardian Support Network
       </h1>
       <p className="text-muted-foreground mb-6">
-        Connect with peers and mentors who understand. You're not alone.
+        Connect with experts and other parents who understand. You're not alone.
       </p>
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-        {communityMembers.map((member) => {
+        {guardianCommunityMembers.map((member) => {
           const avatar = PlaceHolderImages.find((p) => p.id === member.avatarId);
           return (
             <Card key={member.name} className="flex flex-col">
