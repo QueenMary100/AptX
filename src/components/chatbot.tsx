@@ -1,15 +1,9 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
-import { Bot, Loader2, Send, X, Volume2, Waves } from 'lucide-react';
+import { Bot, Loader2, Send, X, Volume2, Waves, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogFooter,
-} from '@/components/ui/dialog';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Input } from '@/components/ui/input';
 import { chatbot } from '@/ai/flows/chatbot';
 import { textToSpeech } from '@/ai/flows/tts';
@@ -18,6 +12,7 @@ import { cn } from '@/lib/utils';
 import { Avatar, AvatarFallback } from './ui/avatar';
 import { useRouter } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
+import { Card, CardHeader, CardTitle, CardContent, CardFooter } from './ui/card';
 
 type Message = {
   text: string;
@@ -113,88 +108,96 @@ export function Chatbot() {
   };
 
   return (
-    <>
-      <Button
-        variant="default"
-        size="icon"
-        className="fixed bottom-8 right-8 rounded-full h-16 w-16 shadow-lg"
-        onClick={() => setIsOpen(true)}
-      >
-        <Bot className="h-8 w-8" />
-        <span className="sr-only">Chat with AptX Ai</span>
-      </Button>
-
-      <Dialog open={isOpen} onOpenChange={setIsOpen}>
-        <DialogContent className="sm:max-w-[425px] grid-rows-[auto_1fr_auto] p-0 max-h-[90vh]">
-          <DialogHeader className="p-6 pb-2">
-            <DialogTitle className="flex items-center gap-2">
-                <Bot /> 
-                AptX Ai
-            </DialogTitle>
-          </DialogHeader>
-          <ScrollArea className="h-full max-h-[calc(90vh-200px)]">
-            <div className="p-6 space-y-4">
-              {messages.map((message, index) => (
-                <div
-                  key={index}
-                  className={cn(
-                    'flex items-start gap-3',
-                    message.isUser ? 'justify-end' : ''
-                  )}
-                >
-                  {!message.isUser && (
-                    <Avatar className='w-8 h-8'>
-                        <AvatarFallback>
-                            <Bot className='w-5 h-5'/>
-                        </AvatarFallback>
-                    </Avatar>
-                  )}
-                  <div
-                    className={cn(
-                      'rounded-lg px-4 py-2 max-w-[80%] flex items-center gap-2',
-                      message.isUser
-                        ? 'bg-primary text-primary-foreground'
-                        : 'bg-muted'
-                    )}
-                  >
-                    <p className="text-sm">{message.text}</p>
-                     {!message.isUser && message.audioDataUri && (
-                        <Button variant="ghost" size="icon" className="h-6 w-6 shrink-0" onClick={() => handlePlayAudio(message.audioDataUri!, index)}>
-                           {message.isPlaying ? <Waves className="h-4 w-4 animate-pulse" /> : <Volume2 className="h-4 w-4" />}
-                        </Button>
-                    )}
-                  </div>
-                </div>
-              ))}
-               {isLoading && (
-                    <div className="flex items-start gap-3">
-                        <Avatar className='w-8 h-8'>
-                            <AvatarFallback>
-                                <Bot className='w-5 h-5'/>
-                            </AvatarFallback>
-                        </Avatar>
-                        <div className="bg-muted rounded-lg px-4 py-2 max-w-[80%] flex items-center">
-                            <Loader2 className="w-5 h-5 animate-spin"/>
-                        </div>
-                    </div>
-                )}
-            </div>
-          </ScrollArea>
-          <DialogFooter className="p-6 pt-2">
-            <form onSubmit={handleSendMessage} className="flex w-full gap-2">
-              <Input
-                value={input}
-                onChange={e => setInput(e.target.value)}
-                placeholder="Ask a question..."
-                disabled={isLoading}
-              />
-              <Button type="submit" size="icon" disabled={isLoading || !input.trim()}>
-                <Send className="h-4 w-4" />
-              </Button>
-            </form>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
-    </>
+    <div className="fixed bottom-8 right-8 z-50">
+        <Popover open={isOpen} onOpenChange={setIsOpen}>
+            <PopoverTrigger asChild>
+                 <Button
+                    variant="default"
+                    size="icon"
+                    className="rounded-full h-16 w-16 shadow-lg"
+                    >
+                    {isOpen ? <ChevronDown className="h-8 w-8" /> : <Bot className="h-8 w-8" />}
+                    <span className="sr-only">Chat with AptX Ai</span>
+                </Button>
+            </PopoverTrigger>
+            <PopoverContent 
+                sideOffset={16} 
+                align="end"
+                className="w-[80vw] max-w-[400px] h-[60vh] p-0"
+            >
+                <Card className='h-full w-full flex flex-col shadow-2xl border-none'>
+                    <CardHeader className='border-b'>
+                        <CardTitle className="flex items-center gap-2">
+                            <Bot /> 
+                            AptX Ai
+                        </CardTitle>
+                    </CardHeader>
+                    <CardContent className='flex-1 p-0'>
+                        <ScrollArea className="h-full">
+                            <div className="p-4 space-y-4">
+                            {messages.map((message, index) => (
+                                <div
+                                key={index}
+                                className={cn(
+                                    'flex items-start gap-3',
+                                    message.isUser ? 'justify-end' : ''
+                                )}
+                                >
+                                {!message.isUser && (
+                                    <Avatar className='w-8 h-8'>
+                                        <AvatarFallback>
+                                            <Bot className='w-5 h-5'/>
+                                        </AvatarFallback>
+                                    </Avatar>
+                                )}
+                                <div
+                                    className={cn(
+                                    'rounded-lg px-3 py-2 max-w-[85%] flex items-center gap-2',
+                                    message.isUser
+                                        ? 'bg-primary text-primary-foreground'
+                                        : 'bg-muted'
+                                    )}
+                                >
+                                    <p className="text-sm">{message.text}</p>
+                                    {!message.isUser && message.audioDataUri && (
+                                        <Button variant="ghost" size="icon" className="h-6 w-6 shrink-0" onClick={() => handlePlayAudio(message.audioDataUri!, index)}>
+                                        {message.isPlaying ? <Waves className="h-4 w-4 animate-pulse" /> : <Volume2 className="h-4 w-4" />}
+                                        </Button>
+                                    )}
+                                </div>
+                                </div>
+                            ))}
+                            {isLoading && (
+                                    <div className="flex items-start gap-3">
+                                        <Avatar className='w-8 h-8'>
+                                            <AvatarFallback>
+                                                <Bot className='w-5 h-5'/>
+                                            </AvatarFallback>
+                                        </Avatar>
+                                        <div className="bg-muted rounded-lg px-4 py-2 max-w-[80%] flex items-center">
+                                            <Loader2 className="w-5 h-5 animate-spin"/>
+                                        </div>
+                                    </div>
+                                )}
+                            </div>
+                        </ScrollArea>
+                    </CardContent>
+                    <CardFooter className='p-4 border-t'>
+                        <form onSubmit={handleSendMessage} className="flex w-full gap-2">
+                            <Input
+                                value={input}
+                                onChange={e => setInput(e.target.value)}
+                                placeholder="Ask a question..."
+                                disabled={isLoading}
+                            />
+                            <Button type="submit" size="icon" disabled={isLoading || !input.trim()}>
+                                <Send className="h-4 w-4" />
+                            </Button>
+                        </form>
+                    </CardFooter>
+                </Card>
+            </PopoverContent>
+        </Popover>
+    </div>
   );
 }
